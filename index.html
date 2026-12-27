@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบจัดการห้องเรียน | Classroom Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-badge">CMS</span>
+      <div>
+        <strong>ระบบจัดการห้องเรียน</strong>
+        <small>Classroom Management System · ปวส.1</small>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="เมนูหลัก">
+      <button class="nav-btn active" data-tab="dashboard" type="button">ภาพรวม</button>
+      <button class="nav-btn" data-tab="rooms" type="button">ห้องเรียนและตาราง</button>
+      <button class="nav-btn" data-tab="attendance" type="button">เช็กชื่อเข้าเรียน</button>
+      <button class="nav-btn" data-tab="announcements" type="button">ประกาศข่าวสาร</button>
+      <button class="nav-btn" data-tab="team" type="button">ทีมและขอบเขต</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ภาพรวม -->
+    <section id="dashboard" class="tab-panel active">
+      <div class="panel-header">
+        <h1>Dashboard ระบบจัดการห้องเรียน</h1>
+        <p>ตรวจสอบสถานะห้องเรียน การเข้าเรียน และประกาศล่าสุดแบบเรียลไทม์ (เวอร์ชันต้นแบบ)</p>
+      </div>
+
+      <div class="stats-grid">
+        <article class="card stat-card">
+          <span>ห้องเรียนทั้งหมด</span>
+          <strong id="stat-total-rooms">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>ห้องว่างพร้อมใช้</span>
+          <strong id="stat-free-rooms" class="text-ok">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>อัตราเข้าเรียนวันนี้</span>
+          <strong id="stat-attendance-rate">0%</strong>
+        </article>
+        <article class="card stat-card">
+          <span>ประกาศข่าวสาร</span>
+          <strong id="stat-announcements">0</strong>
+        </article>
+      </div>
+
+      <div class="grid-2 mt-20">
+        <article class="card">
+          <h2>ตารางเรียนตัวอย่างวันนี้</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เวลา</th>
+                  <th>รายวิชา</th>
+                  <th>ห้อง</th>
+                  <th>อาจารย์</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>ประกาศล่าสุด</h2>
+          <div id="dashboard-announcements" class="stack"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ห้องเรียนและตาราง -->
+    <section id="rooms" class="tab-panel">
+      <div class="panel-header row-between">
+        <div>
+          <h2>ค้นหาและตรวจสอบสถานะห้องเรียน</h2>
+          <p>กรองตามรหัสห้อง อาคาร หรือสถานะการใช้งาน</p>
+        </div>
+        <div class="filters">
+          <input id="room-search" type="search" placeholder="ค้นหาห้อง / อาคาร / อุปกรณ์..." />
+          <select id="room-status-filter">
+            <option value="all">ทุกสถานะ</option>
+            <option value="ว่าง">ว่าง</option>
+            <option value="กำลังใช้งาน">กำลังใช้งาน</option>
+            <option value="ปิดปรับปรุง">ปิดปรับปรุง</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รหัสห้อง</th>
+                <th>อาคาร</th>
+                <th>ความจุ</th>
+                <th>อุปกรณ์</th>
+                <th>สถานะ</th>
+                <th>สลับสถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="rooms-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- เช็กชื่อเข้าเรียน -->
+    <section id="attendance" class="tab-panel">
+      <div class="panel-header row-between">
+        <div>
+          <h2>บันทึกและตรวจสอบการเข้าเรียน</h2>
+          <p>เลือกสถานะของนักศึกษาแล้วกดบันทึก (เก็บข้อมูลชั่วคราวในเบราว์เซอร์)</p>
+        </div>
+        <button id="save-attendance-btn" class="btn btn-primary" type="button">บันทึกการเช็กชื่อ</button>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รหัสนักศึกษา</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>บทบาทในกลุ่ม</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-tbody"></tbody>
+          </table>
+        </div>
+        <p id="attendance-feedback" class="feedback" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ประกาศข่าวสาร -->
+    <section id="announcements" class="tab-panel">
+      <div class="panel-header">
+        <h2>ประกาศข่าวสารและแจ้งเตือน</h2>
+        <p>สร้างประกาศใหม่สำหรับนักศึกษาและอาจารย์</p>
+      </div>
+
+      <div class="grid-2">
+        <form id="announcement-form" class="card stack">
+          <h3>โพสต์ประกาศใหม่</h3>
+          <label class="field">
+            <span>หัวข้อประกาศ</span>
+            <input id="announce-title" type="text" placeholder="เช่น ย้ายห้องเรียนวิชา DevOps" required />
+          </label>
+          <label class="field">
+            <span>รายละเอียด</span>
+            <textarea id="announce-body" rows="4" placeholder="พิมพ์รายละเอียด..." required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">เผยแพร่ประกาศ</button>
+        </form>
+
+        <div class="card">
+          <h3>รายการประกาศทั้งหมด</h3>
+          <div id="announcements-list" class="stack mt-12"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ทีมและขอบเขต -->
+    <section id="team" class="tab-panel">
+      <div class="panel-header">
+        <h2>ข้อมูลทีมและ Workflow (GitHub Desktop)</h2>
+        <p>สรุปหน้าที่สมาชิกและข้อตกลงการส่งงาน</p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รหัสนักศึกษา</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>หน้าที่หลัก</th>
+              </tr>
+            </thead>
+            <tbody id="team-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
